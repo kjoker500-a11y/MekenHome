@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEKEN HOME — Личный кабинет</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">MEKEN HOME</div>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primaryNavigation" aria-label="Открыть меню">
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav id="primaryNavigation">
+            <a href="index.html#home">Главная</a>
+            <a href="index.html#catalog">Каталог</a>
+            <a href="index.html#about">О нас</a>
+            <a href="index.html#contacts">Контакты</a>
+            <a href="favorites.html" class="nav-favorites-link">
+                Избранное
+                <span class="favorites-count" aria-live="polite">0</span>
+            </a>
+            <a href="compare.html" class="nav-compare-link">
+                Сравнение
+                <span class="compare-count" aria-live="polite">0</span>
+            </a>
+            <a href="account.html" class="nav-account-link active">
+                Личный кабинет
+                <span class="account-count" aria-live="polite">0</span>
+            </a>
+        </nav>
+
+        <a href="index.html#catalog" class="add-button">Разместить объявление</a>
+    </header>
+
+    <main class="account-page">
+        <section class="account-hero">
+            <p class="subtitle">ЛИЧНЫЙ КАБИНЕТ</p>
+            <h1>Ваш аккаунт</h1>
+        </section>
+
+        <div class="account-shell">
+            <aside class="account-profile-card" id="accountProfile">
+                <div class="profile-avatar" id="profileInitials">ME</div>
+
+                <div class="account-card-header">
+                    <h2 id="profileGreeting">Добро пожаловать в личный кабинет</h2>
+                    <p>Управляйте профилем и объявлениями</p>
+                </div>
+
+                <form id="profileForm" class="profile-form">
+                    <div class="form-row">
+                        <label for="profileName">Имя</label>
+                        <input id="profileName" name="name" type="text" placeholder="Введите имя">
+                    </div>
+
+                    <div class="form-row">
+                        <label for="profileEmail">Email</label>
+                        <input id="profileEmail" name="email" type="email" placeholder="email@example.com">
+                    </div>
+
+                    <div class="form-row">
+                        <label for="profilePhone">Телефон</label>
+                        <input id="profilePhone" name="phone" type="tel" placeholder="+7 (700) 000-00-00">
+                    </div>
+
+                    <div class="account-form-actions">
+                        <button type="submit" class="filter-search-btn">Сохранить изменения</button>
+                    </div>
+                </form>
+
+                <div class="account-quick-links">
+                    <a href="favorites.html" class="account-link">
+                        Избранное
+                        <span class="favorites-count" aria-live="polite">0</span>
+                    </a>
+                    <a href="compare.html" class="account-link">
+                        Сравнение
+                        <span class="compare-count" aria-live="polite">0</span>
+                    </a>
+                </div>
+            </aside>
+
+            <section class="account-listings-card">
+                <div class="account-listings-head">
+                    <h2>Мои объявления</h2>
+                </div>
+                <div id="accountListings" class="account-listings" aria-live="polite"></div>
+            </section>
+        </div>
+    </main>
+
+    <div class="account-modal" id="accountEditModal" aria-hidden="true">
+        <div class="account-modal-content">
+            <button class="modal-close-account" id="closeAccountEditModal" type="button" aria-label="Закрыть">×</button>
+            <h3>Редактировать объявление</h3>
+
+            <form id="editListingForm" class="edit-listing-form">
+                <div class="form-row">
+                    <label for="editListingName">Название</label>
+                    <input id="editListingName" name="name" type="text" required>
+                </div>
+
+                <div class="form-row">
+                    <label for="editListingPrice">Цена</label>
+                    <input id="editListingPrice" name="price" type="number" min="0" step="100000">
+                </div>
+
+                <div class="form-row">
+                    <label for="editListingDistrict">Район</label>
+                    <input id="editListingDistrict" name="district" type="text">
+                </div>
+
+                <div class="form-row">
+                    <label for="editListingRooms">Комнаты</label>
+                    <input id="editListingRooms" name="rooms" type="number" min="1" step="1">
+                </div>
+
+                <div class="form-row">
+                    <label for="editListingArea">Площадь, м²</label>
+                    <input id="editListingArea" name="area" type="number" min="0" step="1">
+                </div>
+
+                <div class="form-row">
+                    <label for="editListingFloor">Этаж</label>
+                    <input id="editListingFloor" name="floor" type="number" min="1" step="1">
+                </div>
+
+                <div class="form-row">
+                    <label for="editListingTotalFloors">Этажей в доме</label>
+                    <input id="editListingTotalFloors" name="totalFloors" type="number" min="1" step="1">
+                </div>
+
+                <div class="form-row">
+                    <label for="editListingRepair">Ремонт</label>
+                    <select id="editListingRepair" name="repair">
+                        <option value="без ремонта">Без ремонта</option>
+                        <option value="косметический">Косметический</option>
+                        <option value="евроремонт">Евроремонт</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <label for="editListingFurniture">Мебель</label>
+                    <select id="editListingFurniture" name="furniture">
+                        <option value="без мебели">Без мебели</option>
+                        <option value="с мебелью">С мебелью</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <label for="editListingBuilding">Тип дома</label>
+                    <select id="editListingBuilding" name="buildingType">
+                        <option value="кирпичный">Кирпичный</option>
+                        <option value="панельный">Панельный</option>
+                        <option value="монолитный">Монолитный</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <label for="editListingYear">Год постройки</label>
+                    <input id="editListingYear" name="yearBuilt" type="number" min="1900" max="2100" step="1">
+                </div>
+
+                <div class="form-row full-width">
+                    <label for="editListingDescription">Описание</label>
+                    <textarea id="editListingDescription" name="description" rows="4"></textarea>
+                </div>
+
+                <div class="form-row full-width">
+                    <label for="editListingImage">Ссылка на фото</label>
+                    <input id="editListingImage" name="image" type="url" placeholder="https://...">
+                </div>
+
+                <div class="account-modal-actions full-width">
+                    <button type="button" class="secondary-btn" id="closeAccountEditModalSecondary">Отмена</button>
+                    <button type="submit" class="filter-search-btn">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

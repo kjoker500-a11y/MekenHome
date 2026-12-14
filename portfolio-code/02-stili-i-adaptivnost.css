@@ -1,0 +1,248 @@
+/* Existing layout and responsive styles from the project. */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 5%;
+    background: rgba(245, 241, 233, 0.96);
+    border-bottom: 1px solid rgba(35, 75, 59, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    backdrop-filter: blur(12px);
+}
+
+.hero {
+    margin: 20px 3% 0;
+    padding: 90px 4%;
+    min-height: 460px;
+    border-radius: 24px;
+    background:
+        linear-gradient(90deg, rgba(245, 241, 233, 0.96) 0%, rgba(245, 241, 233, 0.9) 38%, rgba(245, 241, 233, 0.22) 100%),
+        url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1800");
+    background-size: cover;
+    background-position: center;
+    border: 1px solid rgba(35, 75, 59, 0.08);
+    box-shadow: var(--shadow-soft);
+}
+
+.search-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 760px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 640px;
+    padding: 9px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(232, 232, 229, 0.9);
+    border-radius: 999px;
+    box-shadow: var(--shadow-soft);
+    flex: 1;
+}
+
+.advanced-filters-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px 14px;
+}
+
+.filter-panel {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 28px;
+    box-shadow: var(--shadow-soft);
+}
+
+.property-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    padding-bottom: 10px;
+}
+
+.property-card {
+    position: relative;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: transform var(--transition), box-shadow var(--transition);
+    box-shadow: var(--shadow-soft);
+}
+
+@media (max-width: 900px) {
+    .property-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .advanced-filters-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .filter-panel {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .property-modal-content {
+        grid-template-columns: 1fr;
+        max-width: 720px;
+    }
+
+    .about-section {
+        grid-template-columns: 1fr;
+    }
+
+    .contacts-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    header {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .menu-toggle {
+        display: inline-flex;
+        order: 2;
+        flex: 0 0 44px;
+    }
+
+    header .logo {
+        order: 1;
+        margin-right: auto;
+    }
+
+    nav {
+        order: 4;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        max-height: 0;
+        gap: 0 14px;
+        overflow: hidden;
+        opacity: 0;
+        transform: translateY(-6px);
+        visibility: hidden;
+        pointer-events: none;
+        transition:
+            max-height 280ms ease,
+            opacity 180ms ease,
+            transform 220ms ease,
+            visibility 0s linear 280ms;
+    }
+
+    .mobile-menu-open nav {
+        max-height: 420px;
+        padding: 6px 0 2px;
+        opacity: 1;
+        transform: translateY(0);
+        visibility: visible;
+        pointer-events: auto;
+        transition:
+            max-height 280ms ease,
+            opacity 180ms ease,
+            transform 220ms ease,
+            visibility 0s;
+    }
+
+    nav a {
+        min-height: 42px;
+        display: flex;
+        align-items: center;
+    }
+
+    header .add-button {
+        order: 3;
+        width: 100%;
+        text-align: center;
+    }
+
+    .hero {
+        padding: 64px 24px;
+        min-height: 440px;
+    }
+
+    .search-row {
+        flex-direction: column;
+        align-items: stretch;
+        max-width: 100%;
+    }
+
+    .search {
+        flex-direction: column;
+        border-radius: 18px;
+        align-items: stretch;
+    }
+
+    .search button,
+    .advanced-toggle-btn {
+        width: 100%;
+    }
+
+    .advanced-filters-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .advanced-filters-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .advanced-filters-actions .filter-search-btn,
+    .advanced-filters-actions .filter-reset-btn {
+        width: 100%;
+    }
+
+    .property-list {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .section-heading h2 {
+        font-size: 30px;
+    }
+
+    #propertyMap {
+        height: 320px;
+    }
+
+    .about-features {
+        grid-template-columns: 1fr;
+    }
+
+    .about-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .primary-link,
+    .secondary-link,
+    .social-links a {
+        width: 100%;
+    }
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEKEN HOME — Избранное</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">MEKEN HOME</div>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primaryNavigation" aria-label="Открыть меню">
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav id="primaryNavigation">
+            <a href="index.html#home">Главная</a>
+            <a href="index.html#catalog">Каталог</a>
+            <a href="index.html#about">О нас</a>
+            <a href="index.html#contacts">Контакты</a>
+            <a href="favorites.html" class="nav-favorites-link active">
+                Избранное
+                <span class="favorites-count" aria-live="polite">0</span>
+            </a>
+        </nav>
+
+        <a href="index.html#catalog" class="add-button">В каталог</a>
+    </header>
+
+    <main class="favorites-page">
+        <section class="favorites-hero">
+            <p class="subtitle">ИЗБРАННОЕ</p>
+            <h1>Ваши сохранённые квартиры</h1>
+        </section>
+
+        <section class="favorites-content">
+            <div id="favoritesList" class="property-list favorites-list" aria-live="polite"></div>
+        </section>
+    </main>
+
+    <div class="property-modal" id="propertyModal" aria-hidden="true">
+        <div class="property-modal-backdrop" data-close="true"></div>
+        <div class="property-modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button class="modal-close" id="closeModal" type="button" aria-label="Закрыть">×</button>
+
+            <div class="modal-gallery-wrap">
+                <img id="modalMainImage" src="" alt="" class="modal-main-image">
+                <div class="modal-gallery" id="modalGallery"></div>
+            </div>
+
+            <div class="modal-info">
+                <p class="modal-price" id="modalPrice"></p>
+                <h3 id="modalTitle"></h3>
+                <div class="modal-meta" id="modalMeta"></div>
+                <p class="modal-description" id="modalDescription"></p>
+
+                <div class="modal-actions">
+                    <button class="contact-btn" id="contactButton" type="button">Связаться с продавцом</button>
+                    <button class="secondary-btn" id="closeModalSecondary" type="button">Вернуться к каталогу</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

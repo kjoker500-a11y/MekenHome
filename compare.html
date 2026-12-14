@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEKEN HOME — Сравнение</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">MEKEN HOME</div>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primaryNavigation" aria-label="Открыть меню">
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav id="primaryNavigation">
+            <a href="index.html#home">Главная</a>
+            <a href="index.html#catalog">Каталог</a>
+            <a href="index.html#about">О нас</a>
+            <a href="index.html#contacts">Контакты</a>
+            <a href="favorites.html" class="nav-favorites-link">
+                Избранное
+                <span class="favorites-count" aria-live="polite">0</span>
+            </a>
+            <a href="compare.html" class="nav-compare-link active">
+                Сравнение
+                <span class="compare-count" aria-live="polite">0</span>
+            </a>
+        </nav>
+
+        <a href="index.html#catalog" class="add-button">В каталог</a>
+    </header>
+
+    <main class="compare-page">
+        <section class="compare-hero">
+            <p class="subtitle">СРАВНЕНИЕ</p>
+            <h1>Сравните квартиры</h1>
+        </section>
+
+        <section class="compare-content">
+            <div id="compareList" class="comparison-list" aria-live="polite"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

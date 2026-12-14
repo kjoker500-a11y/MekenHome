@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEKEN HOME — Недвижимость</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">MEKEN HOME</div>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primaryNavigation" aria-label="Открыть меню">
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav id="primaryNavigation">
+            <a href="#home">Главная</a>
+            <a href="#catalog">Каталог</a>
+            <a href="#about">О нас</a>
+            <a href="#contacts">Контакты</a>
+            <a href="favorites.html" class="nav-favorites-link">
+                Избранное
+                <span class="favorites-count" aria-live="polite">0</span>
+            </a>
+            <a href="compare.html" class="nav-compare-link">
+                Сравнение
+                <span class="compare-count" aria-live="polite">0</span>
+            </a>
+            <a href="account.html" class="nav-account-link">
+                Личный кабинет
+                <span class="account-count" aria-live="polite">0</span>
+            </a>
+        </nav>
+
+        <a href="account.html" class="add-button">Разместить объявление</a>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <p class="subtitle">НАЙДИ СВОЁ МЕСТО</p>
+
+            <h1>Дом начинается<br>с правильного выбора.</h1>
+
+            <p class="description">
+                Найдите квартиру, в которой захочется остаться.
+            </p>
+
+            <div class="search-row">
+                <form class="search" id="searchForm">
+                    <input id="searchInput" type="text" placeholder="Город или район">
+                    <button type="submit">Найти квартиру</button>
+                </form>
+                <button type="button" class="advanced-toggle-btn" id="toggleAdvancedFilters" aria-expanded="false" aria-controls="advancedFiltersPanel">Расширенные фильтры</button>
+            </div>
+        </section>
+
+        <section class="advanced-filters-section">
+            <div class="advanced-filters-panel" id="advancedFiltersPanel" hidden>
+                <form id="advancedFiltersForm" class="advanced-filters-form">
+                    <div class="advanced-filters-grid">
+                        <div class="filter-group advanced-filter-group">
+                            <label for="propertyTypeFilter">Тип недвижимости</label>
+                            <select id="propertyTypeFilter" name="propertyType">
+                                <option value="all">Любой</option>
+                                <option value="квартира">Квартира</option>
+                                <option value="апартаменты">Апартаменты</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group advanced-filter-group">
+                            <label for="advancedRoomsFilter">Количество комнат</label>
+                            <select id="advancedRoomsFilter" name="advancedRooms">
+                                <option value="all">Любое</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group advanced-filter-group">
+                            <label for="minAreaInput">Минимальная площадь</label>
+                            <input id="minAreaInput" type="number" min="0" step="1" placeholder="от, м²">
+                        </div>
+
+                        <div class="filter-group advanced-filter-group">
+                            <label for="maxAreaInput">Максимальная площадь</label>
+                            <input id="maxAreaInput" type="number" min="0" step="1" placeholder="до, м²">
+                        </div>
+
+                        <div class="filter-group advanced-filter-group">
+                            <label for="floorInput">Этаж квартиры</label>
+                            <input id="floorInput" type="number" min="1" step="1" placeholder="Например, 5">
+                        </div>
+
+                        <div class="filter-group advanced-filter-group">
+                            <label for="totalFloorsInput">Этажей в доме</label>
+                            <input id="totalFloorsInput" type="number" min="1" step="1" placeholder="Например, 12">
+                        </div>
+
+                        <div class="filter-group advanced-filter-group">
+                            <label for="repairStatusFilter">Состояние ремонта</label>
+                            <select id="repairStatusFilter" name="repairStatus">
+                                <option value="all">Любое</option>
+                                <option value="без ремонта">Без ремонта</option>
+                                <option value="косметический">Косметический</option>
+                                <option value="евроремонт">Евроремонт</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group advanced-filter-group">
+                            <label for="furnitureFilter">Наличие мебели</label>
+                            <select id="furnitureFilter" name="furniture">
+                                <option value="all">Любое</option>
+                                <option value="с мебелью">С мебелью</option>
+                                <option value="без мебели">Без мебели</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group advanced-filter-group">
+                            <label for="buildingTypeFilter">Тип дома</label>
+                            <select id="buildingTypeFilter" name="buildingType">
+                                <option value="all">Любой</option>
+                                <option value="кирпичный">Кирпичный</option>
+                                <option value="панельный">Панельный</option>
+                                <option value="монолитный">Монолитный</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group advanced-filter-group">
+                            <label for="yearBuiltInput">Год постройки</label>
+                            <input id="yearBuiltInput" type="number" min="1900" max="2100" step="1" placeholder="От, например 2010">
+                        </div>
+                    </div>
+
+                    <div class="advanced-filters-actions">
+                        <button type="submit" class="filter-search-btn">Показать результаты</button>
+                        <button type="button" class="filter-reset-btn" id="resetAdvancedFilters">Сбросить фильтры</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+    <section class="properties" id="catalog">
+        <div class="section-heading">
+            <div>
+                <p class="subtitle">ИЗБРАННЫЕ ПРЕДЛОЖЕНИЯ</p>
+                <h2>Подберите свой идеальный дом</h2>
+            </div>
+            <div class="catalog-meta">
+                <span id="resultsCount" class="results-count">0 квартир</span>
+                <a href="#" class="see-all-link">Смотреть все предложения →</a>
+            </div>
+        </div>
+
+        <form class="filter-panel" id="filters" aria-label="Фильтр квартиры">
+            <div class="filter-group">
+                <label for="districtFilter">Район</label>
+                <select id="districtFilter" name="district">
+                    <option value="all">Все районы</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="roomsFilter">Комнаты</label>
+                <select id="roomsFilter" name="rooms">
+                    <option value="all">Любое число</option>
+                    <option value="1">1 комната</option>
+                    <option value="2">2 комнаты</option>
+                    <option value="3">3 комнаты</option>
+                    <option value="4">4 комнаты</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="minPrice">Минимальная цена</label>
+                <input id="minPrice" type="number" min="0" step="1000000" placeholder="от, ₸">
+            </div>
+
+            <div class="filter-group">
+                <label for="maxPrice">Максимальная цена</label>
+                <input id="maxPrice" type="number" min="0" step="1000000" placeholder="до, ₸">
+            </div>
+
+            <div class="filter-group">
+                <label for="sortSelect">Сортировать</label>
+                <select id="sortSelect" name="sort">
+                    <option value="newest">Сначала новые</option>
+                    <option value="price-asc">Сначала дешевле</option>
+                    <option value="price-desc">Сначала дороже</option>
+                    <option value="area-desc">Сначала с большей площадью</option>
+                    <option value="area-asc">Сначала с меньшей площадью</option>
+                </select>
+            </div>
+
+            <button type="submit" class="filter-search-btn">Найти</button>
+            <button type="button" class="filter-reset-btn" id="resetFilters">Сбросить фильтры</button>
+        </form>
+
+        <div id="propertyList" class="property-list" aria-live="polite"></div>
+    </section>
+
+    <section class="map-section">
+        <div class="section-heading">
+            <div>
+                <p class="subtitle">КАРТА ГОРОДА</p>
+                <h2>Квартиры на карте</h2>
+            </div>
+        </div>
+
+        <div class="map-wrapper">
+            <div id="propertyMap" aria-label="Карта недвижимости Алматы"></div>
+        </div>
+    </section>
+
+    <section class="about-section" id="about">
+        <div class="about-visual">
+            <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1400" alt="Современный жилой комплекс в Алматы" />
+        </div>
+
+        <div class="about-content">
+            <p class="subtitle">О НАС</p>
+            <h2>MEKEN HOME — современная платформа для поиска и размещения недвижимости в Алматы.</h2>
+            <p>
+                Мы помогаем людям быстро находить подходящее жильё, сравнивать варианты по цене и району,
+                а также удобно публиковать объявления о продаже квартир в городе.
+            </p>
+            <p>
+                На платформе можно искать квартиры по ключевым параметрам, использовать фильтры, сохранять
+                избранные варианты, просматривать объекты на карте и открывать подробные карточки с фотографиями.
+            </p>
+
+            <div class="about-features">
+                <div>
+                    <span>Поиск</span>
+                    <p>Удобный поиск по району и названию объявления.</p>
+                </div>
+                <div>
+                    <span>Фильтрация</span>
+                    <p>Сортировка по цене, комнатам и площади.</p>
+                </div>
+                <div>
+                    <span>Карта</span>
+                    <p>Визуальный просмотр объектов по территории Алматы.</p>
+                </div>
+                <div>
+                    <span>Размещение</span>
+                    <p>Легкий способ добавить новое объявление в каталог.</p>
+                </div>
+            </div>
+
+            <div class="about-actions">
+                <a href="#catalog" class="primary-link">Смотреть каталог</a>
+                <a href="#contacts" class="secondary-link">Связаться с нами</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="contacts-section" id="contacts">
+        <div class="section-heading">
+            <div>
+                <p class="subtitle">КОНТАКТЫ</p>
+                <h2>Свяжитесь с MEKEN HOME</h2>
+            </div>
+        </div>
+
+        <div class="contacts-grid">
+            <div class="contact-card">
+                <h3>Телефон</h3>
+                <p>Пример: +7 (700) 000-00-00</p>
+                <a href="tel:+77000000000">Позвонить</a>
+            </div>
+
+            <div class="contact-card">
+                <h3>Email</h3>
+                <p>akbota_0510@icloud.com</p>
+                <a href="mailto:akbota_0510@icloud.com">Написать</a>
+            </div>
+
+            <div class="contact-card">
+                <h3>Офис</h3>
+                <p>Пример: г. Алматы, пр. Абылай хана, 123</p>
+                <a href="https://maps.google.com/?q=%D0%B3.%20%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B%20%D0%BF%D1%80.%20%D0%90%D0%B1%D0%BB%D0%B0%D0%B9%20%D1%85%D0%B0%D0%BD%D0%B0%20123" target="_blank" rel="noreferrer">Показать на карте</a>
+            </div>
+        </div>
+
+        <div class="social-links" aria-label="Социальные сети">
+            <a href="https://www.instagram.com" target="_blank" rel="noreferrer">Instagram</a>
+            <a href="https://www.facebook.com" target="_blank" rel="noreferrer">Facebook</a>
+            <a href="https://t.me" target="_blank" rel="noreferrer">Telegram</a>
+        </div>
+    </section>
+    </main>
+
+    <div class="property-modal" id="propertyModal" aria-hidden="true">
+        <div class="property-modal-backdrop" data-close="true"></div>
+        <div class="property-modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button class="modal-close" id="closeModal" type="button" aria-label="Закрыть">×</button>
+
+            <div class="modal-gallery-wrap">
+                <img id="modalMainImage" src="" alt="" class="modal-main-image">
+                <div class="modal-gallery" id="modalGallery"></div>
+            </div>
+
+            <div class="modal-info">
+                <p class="modal-price" id="modalPrice"></p>
+                <h3 id="modalTitle"></h3>
+                <div class="modal-meta" id="modalMeta"></div>
+                <p class="modal-description" id="modalDescription"></p>
+
+                <div class="modal-actions">
+                    <button class="contact-btn" id="contactButton" type="button">Связаться с продавцом</button>
+                    <button class="secondary-btn" id="closeModalSecondary" type="button">Вернуться к каталогу</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!-- Main-page excerpts: navigation, search, filters, and catalog. -->
+<header>
+        <div class="logo">MEKEN HOME</div>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primaryNavigation" aria-label="Открыть меню">
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav id="primaryNavigation">
+            <a href="#home">Главная</a>
+            <a href="#catalog">Каталог</a>
+            <a href="#about">О нас</a>
+            <a href="#contacts">Контакты</a>
+            <a href="favorites.html" class="nav-favorites-link">
+                Избранное
+                <span class="favorites-count" aria-live="polite">0</span>
+            </a>
+            <a href="compare.html" class="nav-compare-link">
+                Сравнение
+                <span class="compare-count" aria-live="polite">0</span>
+            </a>
+            <a href="account.html" class="nav-account-link">
+                Личный кабинет
+                <span class="account-count" aria-live="polite">0</span>
+            </a>
+        </nav>
+
+        <a href="account.html" class="add-button">Разместить объявление</a>
+    </header>
+
+<section class="hero" id="home">
+            <p class="subtitle">НАЙДИ СВОЁ МЕСТО</p>
+
+            <h1>Дом начинается<br>с правильного выбора.</h1>
+
+            <p class="description">
+                Найдите квартиру, в которой захочется остаться.
+            </p>
+
+            <div class="search-row">
+                <form class="search" id="searchForm">
+                    <input id="searchInput" type="text" placeholder="Город или район">
+                    <button type="submit">Найти квартиру</button>
+                </form>
+                <button type="button" class="advanced-toggle-btn" id="toggleAdvancedFilters" aria-expanded="false" aria-controls="advancedFiltersPanel">Расширенные фильтры</button>
+            </div>
+        </section>
+
+<section class="advanced-filters-section">
+            <div class="advanced-filters-panel" id="advancedFiltersPanel" hidden>
+                <form id="advancedFiltersForm" class="advanced-filters-form">
+                    <div class="advanced-filters-grid">
+                        <div class="filter-group advanced-filter-group">
+                            <label for="propertyTypeFilter">Тип недвижимости</label>
+                            <select id="propertyTypeFilter" name="propertyType">
+                                <option value="all">Любой</option>
+                                <option value="квартира">Квартира</option>
+                                <option value="апартаменты">Апартаменты</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group advanced-filter-group">
+                            <label for="advancedRoomsFilter">Количество комнат</label>
+                            <select id="advancedRoomsFilter" name="advancedRooms">
+                                <option value="all">Любое</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group advanced-filter-group">
+                            <label for="minAreaInput">Минимальная площадь</label>
+                            <input id="minAreaInput" type="number" min="0" step="1" placeholder="от, м²">
+                        </div>
+
+                        <div class="filter-group advanced-filter-group">
+                            <label for="maxAreaInput">Максимальная площадь</label>
+                            <input id="maxAreaInput" type="number" min="0" step="1" placeholder="до, м²">
+                        </div>
+
+                        <div class="filter-group advanced-filter-group">
+                            <label for="floorInput">Этаж квартиры</label>
+                            <input id="floorInput" type="number" min="1" step="1" placeholder="Например, 5">
+                        </div>
+
+                        <div class="filter-group advanced-filter-group">
+                            <label for="totalFloorsInput">Этажей в доме</label>
+                            <input id="totalFloorsInput" type="number" min="1" step="1" placeholder="Например, 12">
+                        </div>
+
+                        <div class="filter-group advanced-filter-group">
+                            <label for="repairStatusFilter">Состояние ремонта</label>
+                            <select id="repairStatusFilter" name="repairStatus">
+                                <option value="all">Любое</option>
+                                <option value="без ремонта">Без ремонта</option>
+                                <option value="косметический">Косметический</option>
+                                <option value="евроремонт">Евроремонт</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group advanced-filter-group">
+                            <label for="furnitureFilter">Наличие мебели</label>
+                            <select id="furnitureFilter" name="furniture">
+                                <option value="all">Любое</option>
+                                <option value="с мебелью">С мебелью</option>
+                                <option value="без мебели">Без мебели</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group advanced-filter-group">
+                            <label for="buildingTypeFilter">Тип дома</label>
+                            <select id="buildingTypeFilter" name="buildingType">
+                                <option value="all">Любой</option>
+                                <option value="кирпичный">Кирпичный</option>
+                                <option value="панельный">Панельный</option>
+                                <option value="монолитный">Монолитный</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group advanced-filter-group">
+                            <label for="yearBuiltInput">Год постройки</label>
+                            <input id="yearBuiltInput" type="number" min="1900" max="2100" step="1" placeholder="От, например 2010">
+                        </div>
+                    </div>
+
+                    <div class="advanced-filters-actions">
+                        <button type="submit" class="filter-search-btn">Показать результаты</button>
+                        <button type="button" class="filter-reset-btn" id="resetAdvancedFilters">Сбросить фильтры</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+    <section class="properties" id="catalog">
+        <div class="section-heading">
+            <div>
+                <p class="subtitle">ИЗБРАННЫЕ ПРЕДЛОЖЕНИЯ</p>
+                <h2>Подберите свой идеальный дом</h2>
+            </div>
+            <div class="catalog-meta">
+                <span id="resultsCount" class="results-count">0 квартир</span>
+                <a href="#" class="see-all-link">Смотреть все предложения →</a>
+            </div>
+        </div>
+
+        <form class="filter-panel" id="filters" aria-label="Фильтр квартиры">
+            <div class="filter-group">
+                <label for="districtFilter">Район</label>
+                <select id="districtFilter" name="district">
+                    <option value="all">Все районы</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="roomsFilter">Комнаты</label>
+                <select id="roomsFilter" name="rooms">
+                    <option value="all">Любое число</option>
+                    <option value="1">1 комната</option>
+                    <option value="2">2 комнаты</option>
+                    <option value="3">3 комнаты</option>
+                    <option value="4">4 комнаты</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="minPrice">Минимальная цена</label>
+                <input id="minPrice" type="number" min="0" step="1000000" placeholder="от, ₸">
+            </div>
+
+            <div class="filter-group">
+                <label for="maxPrice">Максимальная цена</label>
+                <input id="maxPrice" type="number" min="0" step="1000000" placeholder="до, ₸">
+            </div>
+
+            <div class="filter-group">
+                <label for="sortSelect">Сортировать</label>
+                <select id="sortSelect" name="sort">
+                    <option value="newest">Сначала новые</option>
+                    <option value="price-asc">Сначала дешевле</option>
+                    <option value="price-desc">Сначала дороже</option>
+                    <option value="area-desc">Сначала с большей площадью</option>
+                    <option value="area-asc">Сначала с меньшей площадью</option>
+                </select>
+            </div>
+
+            <button type="submit" class="filter-search-btn">Найти</button>
+            <button type="button" class="filter-reset-btn" id="resetFilters">Сбросить фильтры</button>
+        </form>
+
+        <div id="propertyList" class="property-list" aria-live="polite"></div>
+    </section>
